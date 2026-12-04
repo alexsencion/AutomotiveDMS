@@ -79,10 +79,7 @@ namespace AutomotiveDMS.Infrastructure.Extensions
 
             services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<IVehicleRepository, VehicleRepository>();
-            services.AddScoped<ICustomerRepository, CustomerRepository>();
-            services.AddScoped<IFinancingContractRepository, FinancingContractRepository>();
-            services.AddScoped<IPaymentRepository, PaymentRepository>();
-            services.AddScoped<IDocumentRepository, DocumentRepository>();
+            services.AddScoped<IZoneRepository, ZoneRepository>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             services.AddOptions<SendGridOptions>()

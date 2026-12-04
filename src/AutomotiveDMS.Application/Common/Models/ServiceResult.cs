@@ -4,20 +4,23 @@ using System.Text;
 
 namespace AutomotiveDMS.Application.Common.Models
 {
-    public class ServiceResult<T>
+    public sealed record ServiceError(string? Field, string Message);
+
+    public sealed class ServiceResult<T>
     {
-        public bool IsSuccess { get; init; }
-        public T? Data { get; init; }
-        public string? Error { get; init; }
-        public List<string> ValidationErrors { get; init; } = [];
+        public bool Succeeded { get; }
+        public T? Value { get; }
+        public IReadOnlyList<ServiceError> Errors { get; }
 
-        public static ServiceResult<T> Success(T data) =>
-            new() { IsSuccess = true, Data = data };
+        private ServiceResult(bool succeeded, T? value, IReadOnlyList<ServiceError> errors)
+        {
+            Succeeded = succeeded;
+            Value = value;
+            Errors = errors;
+        }
 
-        public static ServiceResult<T> Failure(string error) =>
-            new() { IsSuccess = false, Error = error};
-
-        public static ServiceResult<T> ValidationFailure(List<string> errors) =>
-            new() { IsSuccess = true, ValidationErrors = errors };
+        public static ServiceResult<T> Success(T value) => new(true, value, []);
+        public static ServiceResult<T> Failure(IEnumerable<ServiceError> errors) => new(false, default, errors.ToList());
+        public static ServiceResult<T> Failure(string? field, string message) => Failure([new ServiceError(field, message)]);
     }
 }

@@ -1,0 +1,44 @@
+﻿@model VehicleDetailDto
+@{
+    ViewData["Title"] = $"{Model.Year} {Model.Make} {Model.Model}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+                <h2 class="fw-bold mb-1">@Model.Year @Model.Make @Model.Model @Model.Trim</h2>
+                <div class="text-muted font-monospace">@Model.Vin</div>
+            </div>
+            <span class="badge fs-6 @VehicleStatusDisplay.Badge(Model.Status)">@VehicleStatusDisplay.Label(Model.Status)</span>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Zone</dt> 
+                    <dd class="col-sm-8">@Model.ZoneName</dd>
+                    <dt class="col-sm-4">Color</dt>
+                    <dd class="col-sm-8">@(Model.Color ?? "-")</dd>
+                    <dt class="col-sm-4">Mileage</dt>
+                    <dd class="col-sm-8">@DisplayFormat.Kilometers(Model.Mileage)</dd>
+                    <dt class="col-sm-4">Purchase price</dt>
+                    <dd class="col-sm-8">@DisplayFormat.Money(Model.PurchasePrice)</dd>
+                    <dt class="col-sm-4">List price</dt>
+                    <dd class="col-sm-8">@DisplayFormat.Money(Model.ListPrice)</dd>
+                    <dt class="col-sm-4">Added</dt>
+                    <dd class="col-sm-8">@DominicanTime.FromUtc(Model.CreatedDate).ToString("dd/MM/yyyy hh:mm tt")</dd>
+                    @if (!string.IsNullOrWhiteSpace(Model.Notes))
+                    {
+                        <dt class="col-sm-4">Notes</dt>
+                        <dd class="col-sm-8" style="white-space: pre-line">@Model.Notes</dd>
+                    }
+                </dl>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a asp-action="Create" class="btn btn-outline-primary">Add another vehicle</a>
+        </div>
+    </div>
+</div>
