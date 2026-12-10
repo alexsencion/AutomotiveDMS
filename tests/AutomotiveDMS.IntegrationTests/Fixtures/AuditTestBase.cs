@@ -89,7 +89,7 @@ namespace AutomotiveDMS.IntegrationTests.Fixtures
             {
                 var vehicle = new Vehicle
                 {
-                    VIN = ("IT" + Guid.NewGuid().ToString("N").ToUpperInvariant())[..17],
+                    VIN = NewTestVin(),
                     Make = "Toyota",
                     Model = "Corolla",
                     Year = 2024,
@@ -147,5 +147,8 @@ namespace AutomotiveDMS.IntegrationTests.Fixtures
             using var scope = Fixture.Services.CreateScope();
             await action(scope.ServiceProvider.GetRequiredService<TService>());
         }
+
+        protected static string NewTestVin() =>
+            ("VT" + Guid.NewGuid().ToString("N").ToUpperInvariant())[..17];
     }
 }
