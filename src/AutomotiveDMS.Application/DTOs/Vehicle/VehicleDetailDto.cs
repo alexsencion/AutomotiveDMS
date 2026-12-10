@@ -23,10 +23,5 @@ namespace AutomotiveDMS.Application.DTOs.Vehicle
         public string? Notes { get; init; }
         public bool IsActive { get; init; }
         public DateTime CreatedDate { get; init; }
-
-        public List<VehicleStatusHistoryDto> StatusHistory { get; init; } = [];
-        public List<VehicleZoneHistoryDto> ZoneHistory { get; init; } = [];
-        public List<VehiclePriceHistoryDto> PriceHistory { get; init; } = [];
-        public List<DocumentSummaryDto> Documents { get; init; } = [];
     }
 }
