@@ -33,11 +33,11 @@ namespace AutomotiveDMS.Application.Validators.Vehicle
                 });
 
             RuleFor(x => x.Make)
-                .NotEmpty().WithMessage("Make is required")
+                .NotEmpty().WithMessage("Make is required.")
                 .MaximumLength(100);
 
             RuleFor(x => x.Model)
-                .NotEmpty().WithMessage("Model is required")
+                .NotEmpty().WithMessage("Model is required.")
                 .MaximumLength(100);
 
             RuleFor(x => x.Year)
@@ -50,18 +50,18 @@ namespace AutomotiveDMS.Application.Validators.Vehicle
             RuleFor(x => x.Mileage)
                 .InclusiveBetween(0, MaxMileage)
                 .When(x => x.Mileage.HasValue)
-                .WithMessage($"Mileage must be between 0 and {MaxMileage:N0} km.");
+                .WithMessage(FormattableString.Invariant($"Mileage must be between 0 and {MaxMileage:N0} km."));
 
             RuleFor(x => x.PurchasePrice)
                 .NotNull().WithMessage("Purchase price is required.")
                 .GreaterThan(0).WithMessage("Purchase price must be greater than zero.")
-                .LessThanOrEqualTo(MaxPrice).WithMessage($"Purchase price cannot exceed RD${MaxPrice:N0}.")
+                .LessThanOrEqualTo(MaxPrice).WithMessage(FormattableString.Invariant($"Purchase price cannot exceed RD${MaxPrice:N0}."))
                 .PrecisionScale(18, 2, ignoreTrailingZeros: true).WithMessage("Purchase price can have at most 2 decimal places.");
 
             RuleFor(x => x.ListPrice)
                 .NotNull().WithMessage("List price is required.")
                 .GreaterThan(0).WithMessage("List price must be greater than zero.")
-                .LessThanOrEqualTo(MaxPrice).WithMessage($"List price cannot exceed RD${MaxPrice:N0}.")
+                .LessThanOrEqualTo(MaxPrice).WithMessage(FormattableString.Invariant($"List price cannot exceed RD${MaxPrice:N0}."))
                 .PrecisionScale(18, 2, ignoreTrailingZeros: true).WithMessage("List price can have at most 2 decimal places.");
 
             RuleFor(x => x.ZoneId)

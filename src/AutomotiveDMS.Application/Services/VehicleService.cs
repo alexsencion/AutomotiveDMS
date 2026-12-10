@@ -68,7 +68,7 @@ namespace AutomotiveDMS.Application.Services
             }
             catch (UniqueConstraintException ex) when (ex.ConstraintName == VinIndexName)
             {
-                return DuplicateVin(vin, isActive: false);
+                return DuplicateVin(vin, isActive: true);
             }
 
             return ServiceResult<int>.Success(vehicle.Id);
