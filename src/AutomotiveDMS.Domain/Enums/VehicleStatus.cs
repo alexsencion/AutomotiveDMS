@@ -11,6 +11,6 @@ namespace AutomotiveDMS.Domain.Enums
         Sold = 3,
         InRepair = 4,
         InTransit = 5,
-        Inactive = 6,
+        Archived = 6,
     }
 }
